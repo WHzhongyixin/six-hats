@@ -11,13 +11,13 @@ Write all outputs in the user's language.
 
 ## Choosing the depth
 
-- **Compact version**: use it when the question is small enough to answer in a few sentences. No subagents, no file. Format:
-  - White: facts and top 3 unknowns
+- **Compact version**: use it when the question is small enough to answer in a few sentences. No subagents, no file. Only length and delivery change: every rule in steps 0-4 still applies (Blue opening, mode, the personal-topics rule, the stop rule, fact tags, hat discipline). Format:
+  - White: facts with tags, and top 3 unknowns
   - Red: at most 3 sentences
   - Yellow: 2-3 benefits, each with its condition
-  - Black: 3 likely failure causes with warning signals
+  - Black: 3 likely failure causes with warning signals (5 in Risk mode)
   - Green: at least 3 alternatives (at least 6 in Creative mode)
-  - Blue: agreement, disagreement, decision criteria, mode-specific ending, at most 3 next steps
+  - Blue: agreement, disagreement, decision criteria, key assumptions, mode-specific ending, at most 3 next steps
 - **Full version**: everything below. Use it for decisions that are costly, hard to reverse, or that the user explicitly wants analysed thoroughly.
 
 If unsure which applies, say which one you chose and offer to switch.
@@ -25,7 +25,7 @@ If unsure which applies, say which one you chose and offer to switch.
 ## 0. Blue hat opens
 
 1. Restate the focus question in one sentence. If it is too vague to analyse, ask exactly one clarifying question before continuing.
-2. Pick a mode (default: Decision):
+2. Pick a mode. If the user names a mode, use it. Otherwise infer it: wants a conclusion, Decision; asks what could go wrong or wants a review, Risk; wants options or ways forward, Creative. If unclear, use Decision. State the chosen mode in one line.
 
    | Mode | Use when | Differences |
    |---|---|---|
@@ -71,8 +71,10 @@ Discipline:
 
 Run it only if Blue sees one of these:
 
-- Black found a fatal risk with no known mitigation
-- Green's alternatives were never stress-tested
+- Black found a fatal risk with no known mitigation (any mode)
+- Decision mode only: the option Blue is leaning towards came from Green and has not been checked against Black's top risks
+
+Do not treat "Green's alternatives were not stress-tested" as a trigger by itself: hats are isolated in the parallel pass, so that is true of almost every run. If neither condition holds, skip the second pass.
 
 Keep the "same hat, same time" rule. Examples: Green proposes mitigations for Black's top risks; Black reviews Green's alternatives. Hats do not rebut each other.
 

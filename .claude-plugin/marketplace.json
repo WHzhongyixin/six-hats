@@ -1,0 +1,13 @@
+{
+  "name": "six-hats-marketplace",
+  "owner": {
+    "name": "WHzhongyixin"
+  },
+  "plugins": [
+    {
+      "name": "six-hats",
+      "source": "./",
+      "description": "Six Thinking Hats (parallel thinking) analysis skill for Claude Code."
+    }
+  ]
+}

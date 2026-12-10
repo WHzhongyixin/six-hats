@@ -1,41 +1,57 @@
 # six-hats
 
-An agent skill for **Six Thinking Hats** decision analysis (Edward de Bono): the same
-decision, plan, or idea examined from five separated angles — facts, gut feeling,
-benefits, risks, alternatives — then synthesised by the Blue hat.
+A Claude Code skill that runs Edward de Bono's **Six Thinking Hats** analysis on a decision, plan, or idea: facts, gut feeling, benefits, risks, and alternatives are examined separately, then synthesized by the Blue hat.
 
-The hat is a *thinking mode*, not a character. Hats work in isolation and never argue
-with or persuade each other, which is what keeps the analysis from collapsing into
-pro/con ping-pong.
+Invoke it with `/six-hats:six-hats`, or just ask for a "six hats" / "六顶思考帽" analysis.
 
-Two depths:
+## Features
 
-- **Compact** — for questions small enough to answer in a few sentences.
-- **Full** — parallel subagents per hat, optional second pass, and a Markdown file
-  written to `./six-hats/<topic-slug>-<YYYYMMDD-HHMM>.md`.
-
-Three modes: **Decision** (ends with a recommendation), **Risk** (ends with a ranked
-risk register), **Creative** (ends with clustered options to test).
+- **Three modes**: Decision (ends with a recommendation), Risk (ends with a ranked risk register), Creative (ends with clustered options).
+- **Two depths**: Compact (inline, no subagents, no file) and Full (parallel subagents, report written to a file).
+- **Hat discipline**: hats are thinking modes, not positions. Red, Yellow, Black, and Green run in isolation from each other and only see the White-hat fact base.
+- **Fact tags**: `[verified]`, `[user-stated]`, `[assumption]`, `[unknown]`.
+- Replies in the user's language.
 
 ## Install
 
-Copy `SKILL.md` into your skills directory:
+As a plugin from this repository:
 
-```bash
-mkdir -p ~/.claude/skills/six-hats
-curl -fsSL https://raw.githubusercontent.com/WHzhongyixin/six-hats/main/SKILL.md \
-  -o ~/.claude/skills/six-hats/SKILL.md
+```
+/plugin marketplace add WHzhongyixin/six-hats
+/plugin install six-hats@six-hats-marketplace
 ```
 
-Any agent that loads `SKILL.md` from a skills folder works the same way — the front
-matter `name` / `description` drive when it gets triggered.
+Or use the skill alone by copying it into your personal skills folder:
 
-## Use
+```
+cp -r skills/six-hats ~/.claude/skills/six-hats
+```
 
-Ask for a decision to be examined from several angles, e.g. *"用六顶思考帽帮我权衡一下要不要
-换工作"* or *"six hats: should we migrate this service to Postgres?"*.
+(Installed this way it is invoked as `/six-hats`, without the plugin namespace.)
 
-## Credits
+> Plugin and marketplace manifest formats change over time. If install fails, check the current Claude Code plugin docs.
 
-The method is Edward de Bono's *Six Thinking Hats* (1985). This file is an
-implementation prompt for agent use, not a reproduction of the book.
+## Repository layout
+
+```
+.claude-plugin/
+  plugin.json          plugin metadata
+  marketplace.json     makes this repo installable as a marketplace
+skills/six-hats/
+  SKILL.md             the skill itself
+tests/
+  cases.md             manual regression prompts
+CHANGELOG.md
+```
+
+## Output files
+
+The Full version writes reports to `./six-hats/<topic-slug>-<YYYYMMDD-HHMM>.md` in the current working directory. This path is git-ignored in this repository.
+
+## Testing
+
+There is no automated test suite. Run the prompts in `tests/cases.md` in a fresh session after changing `SKILL.md` and compare the behavior with the expectations listed there.
+
+## License
+
+MIT

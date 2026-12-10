@@ -1,0 +1,7 @@
+{
+  "name": "six-hats",
+  "version": "0.1.0",
+  "description": "Six Thinking Hats (parallel thinking) analysis skill for Claude Code: examine a decision, plan, or idea from separated angles and get a synthesized view.",
+  "license": "MIT",
+  "keywords": ["six-thinking-hats", "decision-making", "skill"]
+}
